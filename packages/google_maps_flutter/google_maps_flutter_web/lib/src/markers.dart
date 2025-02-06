@@ -281,6 +281,14 @@ abstract class MarkersController<T extends Object, O> extends GeometryController
     _streamController.add(MarkerDragEndEvent(mapId, gmLatLngToLatLng(latLng), markerId));
   }
 
+  void _onMarkerEnter(MarkerId markerId) {
+    _streamController.add(MarkerEnterEvent(mapId, markerId));
+  }
+
+  void _onMarkerExit(MarkerId markerId) {
+    _streamController.add(MarkerExitEvent(mapId, markerId));
+  }
+
   void _hideAllMarkerInfoWindow() {
     _markerIdToController.values
         .where((MarkerController<T, O>? controller) => controller?.infoWindowShown ?? false)
@@ -322,6 +330,12 @@ class LegacyMarkersController extends MarkersController<gmaps.Marker, gmaps.Mark
       onDragEnd: (gmaps.LatLng latLng) {
         _onMarkerDragEnd(marker.markerId, latLng);
       },
+      onEnter: () {
+        _onMarkerEnter(marker.markerId);
+      },
+      onExit: () {
+        _onMarkerExit(marker.markerId);
+      },
     );
   }
 }
@@ -362,6 +376,12 @@ class AdvancedMarkersController
       },
       onDragEnd: (gmaps.LatLng latLng) {
         _onMarkerDragEnd(marker.markerId, latLng);
+      },
+      onEnter: () {
+        _onMarkerEnter(marker.markerId);
+      },
+      onExit: () {
+        _onMarkerExit(marker.markerId);
       },
     );
   }

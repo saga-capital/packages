@@ -11,10 +11,22 @@ class PolygonController {
     required gmaps.Polygon polygon,
     this._consumeTapEvents = false,
     VoidCallback? onTap,
+    VoidCallback? onEnter,
+    VoidCallback? onExit,
   }) : _polygon = polygon {
     if (onTap != null) {
       polygon.onClick.listen((gmaps.PolyMouseEvent event) {
         onTap.call();
+      });
+    }
+    if (onEnter != null){
+      polygon.onMouseover.listen((gmaps.PolyMouseEvent event){
+        onEnter.call();
+      });
+    }
+    if (onExit != null){
+      polygon.onMouseout.listen((gmaps.PolyMouseEvent event){
+        onExit.call();
       });
     }
   }
