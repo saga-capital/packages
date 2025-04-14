@@ -124,6 +124,11 @@ class GoogleMapController {
     );
     _streamSubscriptions.add(
       GoogleMapsFlutterPlatform.instance
+          .onGroundOverlayTap(mapId: mapId)
+          .listen((GroundOverlayTapEvent e) => _googleMapState.onGroundOverlayTap(e.value)),
+    );
+    _streamSubscriptions.add(
+      GoogleMapsFlutterPlatform.instance
           .onTap(mapId: mapId)
           .listen((MapTapEvent e) => _googleMapState.onTap(e.position)),
     );
