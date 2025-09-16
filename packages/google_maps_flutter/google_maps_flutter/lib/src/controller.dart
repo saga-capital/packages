@@ -108,10 +108,11 @@ class GoogleMapController {
           .listen((PolygonTapEvent e) => _googleMapState.onPolygonTap(e.value)),
     );
 
-    _streamSubscriptions.add(GoogleMapsFlutterPlatform.instance.onPolygonEnter(mapId: mapId).listen(
-    (PolygonEnterEvent e) => _googleMapState
-        .onPolygonEnter(e.value))
-        .listen((PolygonEnterEvent e) => _googleMapState.onPolygonEnter(e.value))
+    _streamSubscriptions.add(
+        GoogleMapsFlutterPlatform.instance
+        .onPolygonEnter(mapId: mapId)
+        .listen((PolygonEnterEvent e) =>
+                _googleMapState.onPolygonEnter(e.value))
     );
     _streamSubscriptions.add( GoogleMapsFlutterPlatform.instance
         .onPolygonExit(mapId: mapId)
