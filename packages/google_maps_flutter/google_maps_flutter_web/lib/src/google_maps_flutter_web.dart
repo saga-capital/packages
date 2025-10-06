@@ -90,15 +90,14 @@ class GoogleMapsPlugin extends GoogleMapsFlutterPlatform {
 
   @override
   Future<void> updateClusterManagers(
-    ClusterManagerUpdates clusterManagerUpdates, {
-    required int mapId,
-  }) async {
+      ClusterManagerUpdates clusterManagerUpdates, {
+        required int mapId,
+      }) async {
     _map(mapId).updateClusterManagers(clusterManagerUpdates);
   }
 
   @override
-  Future<void> updateGroundOverlays(
-    GroundOverlayUpdates groundOverlayUpdates, {
+  Future<void> updateGroundOverlays(GroundOverlayUpdates groundOverlayUpdates, {
     required int mapId,
   }) async {
     _map(mapId).updateGroundOverlays(groundOverlayUpdates);
@@ -245,6 +244,16 @@ class GoogleMapsPlugin extends GoogleMapsFlutterPlatform {
   }
 
   @override
+  Stream<PolylineOverEvent> onPolylineEnter({required int mapId}) {
+    return _events(mapId).whereType<PolylineOverEvent>();
+  }
+
+  @override
+  Stream<PolylineOutEvent> onPolylineExit({required int mapId}) {
+    return _events(mapId).whereType<PolylineOutEvent>();
+  }
+
+  @override
   Stream<PolygonTapEvent> onPolygonTap({required int mapId}) {
     return _events(mapId).whereType<PolygonTapEvent>();
   }
@@ -308,13 +317,12 @@ class GoogleMapsPlugin extends GoogleMapsFlutterPlatform {
   }
 
   @override
-  Widget buildViewWithConfiguration(
-    int creationId,
-    PlatformViewCreatedCallback onPlatformViewCreated, {
-    required MapWidgetConfiguration widgetConfiguration,
-    MapObjects mapObjects = const MapObjects(),
-    MapConfiguration mapConfiguration = const MapConfiguration(),
-  }) {
+  Widget buildViewWithConfiguration(int creationId,
+      PlatformViewCreatedCallback onPlatformViewCreated, {
+        required MapWidgetConfiguration widgetConfiguration,
+        MapObjects mapObjects = const MapObjects(),
+        MapConfiguration mapConfiguration = const MapConfiguration(),
+      }) {
     // Bail fast if we've already rendered this map ID...
     if (_mapById[creationId]?.widget != null) {
       return _mapById[creationId]!.widget!;
@@ -328,7 +336,8 @@ class GoogleMapsPlugin extends GoogleMapsFlutterPlatform {
       widgetConfiguration: widgetConfiguration,
       mapObjects: mapObjects,
       mapConfiguration: mapConfiguration,
-    )..init(); // Initialize the controller
+    )
+      ..init(); // Initialize the controller
 
     _mapById[creationId] = mapController;
 
@@ -339,8 +348,8 @@ class GoogleMapsPlugin extends GoogleMapsFlutterPlatform {
     });
 
     assert(
-      mapController.widget != null,
-      'The widget of a GoogleMapController cannot be null before calling dispose on it.',
+    mapController.widget != null,
+    'The widget of a GoogleMapController cannot be null before calling dispose on it.',
     );
 
     return mapController.widget!;
@@ -351,9 +360,9 @@ class GoogleMapsPlugin extends GoogleMapsFlutterPlatform {
   @override
   void enableDebugInspection() {
     GoogleMapsInspectorPlatform.instance = GoogleMapsInspectorWeb(
-      (int mapId) => _map(mapId).configuration,
-      (int mapId) => _map(mapId).clusterManagersController,
-      (int mapId) => _map(mapId).groundOverlayController,
+          (int mapId) => _map(mapId).configuration,
+          (int mapId) => _map(mapId).clusterManagersController,
+          (int mapId) => _map(mapId).groundOverlayController,
     );
   }
 }
