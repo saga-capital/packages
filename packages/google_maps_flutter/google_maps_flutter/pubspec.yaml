@@ -21,10 +21,14 @@ flutter:
 dependencies:
   flutter:
     sdk: flutter
-  google_maps_flutter_android: ^2.20.0
-  google_maps_flutter_ios_sdk9: ^2.19.0
-  google_maps_flutter_platform_interface: ^2.17.0
-  google_maps_flutter_web: ^0.6.4
+  google_maps_flutter_android:
+    path: ../google_maps_flutter_android
+  google_maps_flutter_ios_sdk9:
+    path: ../google_maps_flutter_ios_sdk9
+  google_maps_flutter_platform_interface:
+    path: ../google_maps_flutter_platform_interface
+  google_maps_flutter_web:
+    path: ../google_maps_flutter_web
 
 dev_dependencies:
   flutter_test:
