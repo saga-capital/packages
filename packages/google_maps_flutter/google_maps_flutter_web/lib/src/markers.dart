@@ -151,6 +151,11 @@ abstract class MarkersController<T extends Object, O> extends GeometryController
           markerController.marker,
           isAdvancedMarkerContentUpdateRequired: isAdvancedMarkerContentUpdateRequired,
         );
+        // Race guard: removeMarkers (or a remove+re-add) may have run during
+        // the await, leaving this controller stale.
+        if (_markerIdToController[marker.markerId] != markerController) {
+          return;
+        }
         final gmaps.InfoWindowOptions? infoWindow = _infoWindowOptionsFromMarker(marker);
         final infoWindowContent = infoWindow?.content as web.HTMLElement?;
         if (markerController is AdvancedMarkerController) {
@@ -797,6 +802,11 @@ class AdvancedMarkersController
       return;
     }
     await super._changeMarker(marker);
+    // Race guard: removeMarkers may have run during the await — don't
+    // reinstate snapshot/portal bookkeeping for a marker that's already gone.
+    if (_markerIdToController[marker.markerId] != ctrl) {
+      return;
+    }
     _lastSnapshot[marker.markerId] = next;
     _reconcilePortal(marker, marker.webOverlay?.portal);
   }
