@@ -148,6 +148,16 @@ class GoogleMapsFlutterIOS extends GoogleMapsFlutterPlatform {
   }
 
   @override
+  Stream<MarkerEnterEvent> onMarkerEnter({required int mapId}) {
+    return _events(mapId).whereType<MarkerEnterEvent>();
+  }
+
+  @override
+  Stream<MarkerExitEvent> onMarkerExit({required int mapId}) {
+    return _events(mapId).whereType<MarkerExitEvent>();
+  }
+
+  @override
   Stream<InfoWindowTapEvent> onInfoWindowTap({required int mapId}) {
     return _events(mapId).whereType<InfoWindowTapEvent>();
   }
@@ -173,8 +183,38 @@ class GoogleMapsFlutterIOS extends GoogleMapsFlutterPlatform {
   }
 
   @override
+  Stream<PolylineOverEvent> onPolylineEnter({required int mapId}){
+    return _events(mapId).whereType<PolylineOverEvent>();
+  }
+
+  @override
+  Stream<PolylineOutEvent> onPolylineExit({required int mapId}){
+    return _events(mapId).whereType<PolylineOutEvent>();
+  }
+
+  @override
+  Stream<PolylineEdgeOverEvent> onPolylineEdgeEnter({required int mapId}) {
+    return _events(mapId).whereType<PolylineEdgeOverEvent>();
+  }
+
+  @override
+  Stream<PolylineEdgeOutEvent> onPolylineEdgeExit({required int mapId}) {
+    return _events(mapId).whereType<PolylineEdgeOutEvent>();
+  }
+
+  @override
   Stream<PolygonTapEvent> onPolygonTap({required int mapId}) {
     return _events(mapId).whereType<PolygonTapEvent>();
+  }
+
+  @override
+  Stream<PolygonEnterEvent> onPolygonEnter({required int mapId}) {
+    return _events(mapId).whereType<PolygonEnterEvent>();
+  }
+
+  @override
+  Stream<PolygonExitEvent> onPolygonExit({required int mapId}) {
+    return _events(mapId).whereType<PolygonExitEvent>();
   }
 
   @override
@@ -185,6 +225,16 @@ class GoogleMapsFlutterIOS extends GoogleMapsFlutterPlatform {
   @override
   Stream<PointOfInterestTapEvent> onPointOfInterestTap({required int mapId}) {
     return _events(mapId).whereType<PointOfInterestTapEvent>();
+  }
+
+  @override
+  Stream<CircleEnterEvent> onCircleEnter({required int mapId}) {
+    return _events(mapId).whereType<CircleEnterEvent>();
+  }
+
+  @override
+  Stream<CircleExitEvent> onCircleExit({required int mapId}) {
+    return _events(mapId).whereType<CircleExitEvent>();
   }
 
   @override
