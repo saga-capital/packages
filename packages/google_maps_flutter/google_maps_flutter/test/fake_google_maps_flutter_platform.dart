@@ -233,6 +233,56 @@ class FakeGoogleMapsFlutterPlatform extends GoogleMapsFlutterPlatform {
   }
 
   @override
+  Stream<MarkerEnterEvent> onMarkerEnter({required int mapId}) {
+    return mapEventStreamController.stream.whereType<MarkerEnterEvent>();
+  }
+
+  @override
+  Stream<MarkerExitEvent> onMarkerExit({required int mapId}) {
+    return mapEventStreamController.stream.whereType<MarkerExitEvent>();
+  }
+
+  @override
+  Stream<PolylineOverEvent> onPolylineEnter({required int mapId}) {
+    return mapEventStreamController.stream.whereType<PolylineOverEvent>();
+  }
+
+  @override
+  Stream<PolylineOutEvent> onPolylineExit({required int mapId}) {
+    return mapEventStreamController.stream.whereType<PolylineOutEvent>();
+  }
+
+  @override
+  Stream<PolylineEdgeOverEvent> onPolylineEdgeEnter({required int mapId}) {
+    return mapEventStreamController.stream.whereType<PolylineEdgeOverEvent>();
+  }
+
+  @override
+  Stream<PolylineEdgeOutEvent> onPolylineEdgeExit({required int mapId}) {
+    return mapEventStreamController.stream.whereType<PolylineEdgeOutEvent>();
+  }
+
+  @override
+  Stream<PolygonEnterEvent> onPolygonEnter({required int mapId}) {
+    return mapEventStreamController.stream.whereType<PolygonEnterEvent>();
+  }
+
+  @override
+  Stream<PolygonExitEvent> onPolygonExit({required int mapId}) {
+    return mapEventStreamController.stream.whereType<PolygonExitEvent>();
+  }
+
+  @override
+  Stream<CircleEnterEvent> onCircleEnter({required int mapId}) {
+    return mapEventStreamController.stream.whereType<CircleEnterEvent>();
+  }
+
+  @override
+  Stream<CircleExitEvent> onCircleExit({required int mapId}) {
+    return mapEventStreamController.stream.whereType<CircleExitEvent>();
+  }
+
+  @override
   Stream<MapTapEvent> onTap({required int mapId}) {
     return mapEventStreamController.stream.whereType<MapTapEvent>();
   }

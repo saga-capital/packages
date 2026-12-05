@@ -83,11 +83,13 @@ void main() {
           'snippet': 'Test snippet',
           'anchor': <Object>[100.0, 200.0],
         },
+        'markerLabel': <String, Object>{'text': ''},
         'position': <double>[50, 50],
         'rotation': 100.0,
         'visible': false,
         'zIndex': 100.0,
         'zIndexInt': 100,
+        'animate': false,
       });
     });
     test('clone', () {

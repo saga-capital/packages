@@ -8,7 +8,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  google_maps_flutter_platform_interface: ^2.17.0
+  google_maps_flutter_platform_interface:
+    path: ../../../google_maps_flutter_platform_interface
   google_maps_flutter_web:
     path: ../..
   web: ^1.0.0
@@ -18,7 +19,8 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   google_maps: ^8.2.0
-  google_maps_flutter: ^2.2.0 # Needed for projection_test.dart
+  google_maps_flutter: # Needed for projection_test.dart
+    path: ../../../google_maps_flutter
   http: ^1.2.2
   integration_test:
     sdk: flutter

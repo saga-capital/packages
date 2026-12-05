@@ -6,6 +6,8 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_maps/google_maps.dart' as gmaps;
+import 'package:google_maps_flutter_platform_interface/google_maps_flutter_platform_interface.dart'
+    show LatLng;
 import 'package:google_maps_flutter_web/google_maps_flutter_web.dart';
 import 'package:integration_test/integration_test.dart';
 
@@ -145,7 +147,12 @@ void main() {
     });
 
     testWidgets('onTap gets called', (WidgetTester tester) async {
-      PolylineController(polyline: polyline, consumeTapEvents: true, onTap: onTap);
+      PolylineController(
+        polyline: polyline,
+        points: const <LatLng>[],
+        consumeTapEvents: true,
+        onTap: onTap,
+      );
 
       // Trigger a click event...
       gmaps.event.trigger(polyline, 'click', gmaps.MapMouseEvent());
@@ -155,7 +162,7 @@ void main() {
     });
 
     testWidgets('update', (WidgetTester tester) async {
-      final controller = PolylineController(polyline: polyline);
+      final controller = PolylineController(polyline: polyline, points: const <LatLng>[]);
       final options = gmaps.PolylineOptions()..draggable = true;
 
       expect(polyline.isDraggableDefined(), isFalse);
@@ -169,7 +176,7 @@ void main() {
       late PolylineController controller;
 
       setUp(() {
-        controller = PolylineController(polyline: polyline);
+        controller = PolylineController(polyline: polyline, points: const <LatLng>[]);
       });
 
       testWidgets('drops gmaps instance', (WidgetTester tester) async {
